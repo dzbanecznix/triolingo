@@ -1,5 +1,5 @@
 :root {
-  --size: clamp(2.5rem, 9vw, 7rem);
+  --size: clamp(1rem, 5vw, 3rem);
   --paper: #f7f5fc;
   --ink: #1b1740;
   --muted: #a29dbd;
@@ -15,7 +15,7 @@
   --blob-opacity: 0.6;
   --heading-shadow: rgba(49, 24, 201, 0.25);
 }
- 
+
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #0b0919;
@@ -34,20 +34,20 @@
     --heading-shadow: rgba(0, 0, 0, 0.5);
   }
 }
- 
+
 * {
   box-sizing: border-box;
   margin: 0;
 }
- 
+
 body {
   min-height: 100svh;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Ubuntu Condensed", system-ui, -apple-system, "Segoe UI", sans-serif;
   overflow-x: hidden;
 }
- 
+
 /* Soft drifting color behind everything */
 .glow {
   position: fixed;
@@ -55,7 +55,7 @@ body {
   overflow: hidden;
   z-index: 0;
 }
- 
+
 .blob {
   position: absolute;
   border-radius: 50%;
@@ -63,7 +63,7 @@ body {
   opacity: var(--blob-opacity);
   animation: drift 22s ease-in-out infinite alternate;
 }
- 
+
 .blob-1 {
   width: 46vmax;
   height: 46vmax;
@@ -71,7 +71,7 @@ body {
   top: -14vmax;
   left: -10vmax;
 }
- 
+
 .blob-2 {
   width: 40vmax;
   height: 40vmax;
@@ -81,7 +81,7 @@ body {
   animation-duration: 28s;
   animation-delay: -6s;
 }
- 
+
 .blob-3 {
   width: 30vmax;
   height: 30vmax;
@@ -92,12 +92,12 @@ body {
   animation-delay: -12s;
   opacity: calc(var(--blob-opacity) * 0.8);
 }
- 
+
 @keyframes drift {
   from { transform: translate(0, 0) scale(1); }
   to   { transform: translate(6vmax, 4vmax) scale(1.15); }
 }
- 
+
 /* The heading and input are centered together as one group */
 main {
   position: relative;
@@ -110,7 +110,7 @@ main {
   justify-content: center;
   text-align: center;
 }
- 
+
 h1 {
   padding-block: 0.06em;
   font-size: var(--size);
@@ -124,41 +124,64 @@ h1 {
   color: transparent;
   filter: drop-shadow(0 6px 20px var(--heading-shadow));
 }
- 
-input {
-  margin-top: clamp(1.25rem, 3vw, 2rem);
-  width: min(10em, 100%);
+
+/* Auto-growing field: widens with the text up to a max width, then grows downward.
+   A hidden copy of the text (::after) sizes the box; the textarea sits on top of it. */
+.field {
+  display: grid;
+  font-size: var(--size);
+  min-width: min(14em, 100%);
+  max-width: min(26em, 100%);
+  margin-top: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.field > textarea,
+.field::after {
+  grid-area: 1 / 1;
   padding: 0.3em 0.7em;
-  border: 1px solid var(--edge);
-  border-radius: 999px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.field::after {
+  content: attr(data-value) " ";
+  visibility: hidden;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  resize: none;
+  overflow: hidden;
+  border-color: var(--edge);
+  border-radius: 1.5em;
   background: var(--glass);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   box-shadow: 0 10px 30px -12px rgba(60, 40, 160, 0.3);
   color: var(--ink);
-  font: inherit;
-  font-size: var(--size);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  text-align: center;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
- 
-input::placeholder {
+
+textarea::placeholder {
   color: var(--muted);
 }
- 
-input:focus {
+
+textarea:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent),
               0 14px 36px -12px rgba(60, 40, 160, 0.4);
   transform: translateY(-2px);
 }
- 
+
 @media (prefers-reduced-motion: reduce) {
   .blob { animation: none; }
-  input { transition: none; }
+  textarea { transition: none; }
 }
- 

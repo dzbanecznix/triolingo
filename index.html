@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hello World</title>
+  <!-- font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Condensed&display=swap" rel="stylesheet">
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"> -->
+  <!-- /font -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,9 +20,16 @@
   </div>
  
   <main>
-    <h1>Hello World</h1>
-    <input type="text" placeholder="Type here..." aria-label="Type here" autocomplete="off">
+    <h1>Ich halte das alles nicht mehr aus</h1>
+    <div class="field" data-value="">
+      <textarea rows="1" placeholder="Type here..." aria-label="Type here" autocomplete="off"></textarea>
+    </div>
   </main>
+  <script>
+    const textarea = document.querySelector('.field textarea');
+    textarea.addEventListener('input', () => {
+      textarea.parentElement.dataset.value = textarea.value;
+    });
+  </script>
 </body>
 </html>
- 

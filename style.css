@@ -1,32 +1,37 @@
 :root {
-  --paper: #f6f4fb;
+  --size: clamp(2.5rem, 9vw, 7rem);
+  --paper: #f7f5fc;
   --ink: #1b1740;
-  --muted: #8b86a8;
-  --glass: rgba(255, 255, 255, 0.55);
-  --edge: rgba(80, 60, 160, 0.16);
-  --accent: #6a4bff;
-  --g1: #5b3df5;
-  --g2: #e0409a;
-  --g3: #ff8a3d;
-  --blob-a: #b9a7ff;
-  --blob-b: #ffb3d6;
-  --blob-c: #ffd3a8;
+  --muted: #a29dbd;
+  --glass: rgba(255, 255, 255, 0.7);
+  --edge: rgba(60, 30, 160, 0.22);
+  --accent: #4a2bff;
+  --g1: #3118c9;
+  --g2: #b8146a;
+  --g3: #e4520a;
+  --blob-a: #cfc3ff;
+  --blob-b: #ffd0e6;
+  --blob-c: #ffe3c7;
+  --blob-opacity: 0.6;
+  --heading-shadow: rgba(49, 24, 201, 0.25);
 }
  
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0d0b1e;
+    --paper: #0b0919;
     --ink: #f1eeff;
     --muted: #7d77a3;
     --glass: rgba(255, 255, 255, 0.06);
-    --edge: rgba(255, 255, 255, 0.14);
-    --accent: #9b85ff;
-    --g1: #8f7bff;
-    --g2: #ff6fb5;
-    --g3: #ffb066;
-    --blob-a: #3b2bb3;
-    --blob-b: #a3206b;
-    --blob-c: #b8541a;
+    --edge: rgba(255, 255, 255, 0.16);
+    --accent: #a794ff;
+    --g1: #b4a6ff;
+    --g2: #ff8cc6;
+    --g3: #ffc27d;
+    --blob-a: #2a1e8a;
+    --blob-b: #7c1850;
+    --blob-c: #8a3f12;
+    --blob-opacity: 0.5;
+    --heading-shadow: rgba(0, 0, 0, 0.5);
   }
 }
  
@@ -55,7 +60,7 @@ body {
   position: absolute;
   border-radius: 50%;
   filter: blur(90px);
-  opacity: 0.75;
+  opacity: var(--blob-opacity);
   animation: drift 22s ease-in-out infinite alternate;
 }
  
@@ -85,7 +90,7 @@ body {
   left: 52%;
   animation-duration: 34s;
   animation-delay: -12s;
-  opacity: 0.55;
+  opacity: calc(var(--blob-opacity) * 0.8);
 }
  
 @keyframes drift {
@@ -109,7 +114,7 @@ h1 {
   grid-row: 2;
   align-self: center;
   padding-block: 0.06em;
-  font-size: clamp(3.5rem, 15vw, 11.5rem);
+  font-size: var(--size);
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 1;
@@ -118,14 +123,15 @@ h1 {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
+  filter: drop-shadow(0 6px 20px var(--heading-shadow));
 }
  
 input {
   grid-row: 3;
   align-self: start;
-  margin-top: clamp(1.5rem, 4vw, 2.5rem);
-  width: min(26rem, 100%);
-  padding: 1rem 1.6rem;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  width: min(10em, 100%);
+  padding: 0.3em 0.7em;
   border: 1px solid var(--edge);
   border-radius: 999px;
   background: var(--glass);
@@ -134,7 +140,10 @@ input {
   box-shadow: 0 10px 30px -12px rgba(60, 40, 160, 0.3);
   color: var(--ink);
   font: inherit;
-  font-size: 1.125rem;
+  font-size: var(--size);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
   text-align: center;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }

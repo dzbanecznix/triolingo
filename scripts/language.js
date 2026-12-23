@@ -3,5 +3,6 @@ class Language {
   static getBareNoun(noun) {}
   static getNounAttributes(noun) {}
   static conjugateNoun(noun, nounForm) {}
-  static conjugateVerb(noun, verbForm) {}
+  static conjugateVerb(verb, verbForm) {}
+  static conjugateAdjective(adjective, adjectiveForm) {}
 }

@@ -42,6 +42,15 @@ class NounForm {
   }
 }
 
+class NounForm {
+  constructor(){
+    this.case = Case.NOMINATIVE;
+    this.plurality = Plurality.SINGULAR;
+    this.article = Article.NONE;
+    this.gender = Gender.M;
+  }
+}
+
 class VerbForm {
   constructor(){
     this.tense = Tense.PRESENT;

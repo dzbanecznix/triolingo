@@ -24,6 +24,17 @@
     <div class="field" data-value="">
       <textarea rows="1" placeholder="Type here..." aria-label="Type here" autocomplete="off"></textarea>
     </div>
+    <script>
+      var name = "codemzy";
+
+      function jej() {
+        console.log("dont click on me");
+        $.get('https://www.freecodecamp.com/' + name, function(response) {
+          console.log(response);
+        });
+      }
+    </script>
+    <button onclick="jej()">click me</button>
   </main>
   <script src="scripts/grammar.js"></script>
   <script src="scripts/language.js"></script>
